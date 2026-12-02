@@ -1,4 +1,7 @@
 {
+  "schemaVersion": "0.1",
+  "schemaType": "metafold-template",
+  "uuid": "59728d9e-d02f-4d9f-b67b-e3b7bfb2a4e7",
   "name": "Zeiss Lsm980 Rdm4mic Import Test",
   "description": "Professional microscopy experiment template with comprehensive metadata fields",
   "type": "experiment",
@@ -252,25 +255,33 @@
     ],
     "totalFields": 19
   },
-  "id": "template_1752607858111_3jgszxznc",
   "updatedAt": "2026-10-06T12:36:14.350Z",
-  "_fileInfo": {
-    "filename": "zeiss_lsm980_rdm4mic_import_test.json",
-    "filePath": "C:\\Users\\Thomas\\MetaFold\\Templates\\System\\Admin\\zeiss_lsm980_rdm4mic_import_test.json",
-    "savedAt": "2026-10-06T12:36:14.350Z",
-    "source": "file",
-    "directory": "C:\\Users\\Thomas\\MetaFold\\Templates\\System\\Admin",
-    "stable": true,
-    "version": "2.0",
-    "isUpdate": true
-  },
   "originalName": "Zeiss Lsm980 Rdm4mic Import Test",
   "sourceFilename": "zeiss_lsm980_rdm4mic_import_test.json",
   "fileBasedNaming": true,
   "nameSource": "filename",
   "lastFileUpdate": "2026-10-06T12:35:35.032Z",
-  "savedLocally": true,
-  "storageType": "file",
-  "storageDisplay": "Saved as file",
-  "storageIcon": "📁"
+  "community": {
+    "category": "Experiments",
+    "type": "experiments",
+    "collection": "General",
+    "proposedCollection": null,
+    "tags": [
+      "Microscopy",
+      "Confocal",
+      "Zeiss LSM 980",
+      "RDM4Mic"
+    ],
+    "author": "Thomas Zobel",
+    "institution": "Münster Imaging Network",
+    "orcid": "",
+    "version": "1.0.0",
+    "license": "CC0-1.0",
+    "system": "Zeiss LSM 980",
+    "discipline": "",
+    "organism": "",
+    "description": "Professional microscopy experiment template with comprehensive metadata fields",
+    "path": "General/zeiss_lsm980_rdm4mic_import_test2.json"
+  },
+  "path": "General/zeiss_lsm980_rdm4mic_import_test2.json"
 }

@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - '**/*.json'
+      - '.github/workflows/generate-index.yml'
       - '!templates-index.json'
   workflow_dispatch: # Allows manual trigger
 
@@ -28,65 +29,159 @@ jobs:
 
       - name: Generate Index JSON
         run: |
-          python3 -c "
-          import os, json, glob
-          
+          python3 - <<'EOF'
+          import glob
+          import json
+          import os
+
+          VALID_CATEGORIES = {
+              'systems': 'Systems',
+              'system': 'Systems',
+              'protocols': 'Protocols',
+              'protocol': 'Protocols',
+              'experiments': 'Experiments',
+              'experiment': 'Experiments',
+              'workflows': 'Workflows',
+              'workflow': 'Workflows',
+          }
+
+          def extract_collection_from_path(norm_path):
+              parts = [p for p in norm_path.split('/') if p]
+              if parts and parts[0].lower() == 'templates':
+                  parts = parts[1:]
+              if len(parts) <= 1:
+                  return 'General'
+              if parts[0].lower() == 'communities' and len(parts) > 2:
+                  return parts[1]
+              return parts[0] or 'General'
+
+          def parse_tags(raw_tags):
+              if isinstance(raw_tags, str):
+                  items = [t.strip() for t in raw_tags.split(',') if t.strip()]
+              elif isinstance(raw_tags, list):
+                  items = [str(t).strip() for t in raw_tags if str(t).strip()]
+              else:
+                  items = []
+              seen = set()
+              result = []
+              for tag in items:
+                  key = tag.lower()
+                  if key not in seen:
+                      seen.add(key)
+                      result.append(tag)
+              return result
+
           index_data = []
-          
-          # Find all json files except the index itself
-          for filepath in glob.glob('**/*.json', recursive=True):
-              if filepath.endswith('templates-index.json') or filepath.startswith('.') or 'node_modules' in filepath:
+
+          # Find all json files deterministically except the index itself and hidden/vendor paths
+          for filepath in sorted(glob.glob('**/*.json', recursive=True)):
+              norm_path = filepath.replace(os.sep, '/')
+              parts = norm_path.split('/')
+              if (
+                  norm_path == 'templates-index.json'
+                  or norm_path.endswith('/templates-index.json')
+                  or any(p.startswith('.') for p in parts)
+                  or 'node_modules' in parts
+              ):
                   continue
-                  
+
               try:
                   with open(filepath, 'r', encoding='utf-8') as f:
                       template = json.load(f)
-                      
-                  # Extract metadata
-                  name = template.get('name', os.path.basename(filepath))
-                  desc = template.get('description', '')
-                  tmpl_type = template.get('type', 'experiment')
-                  category = template.get('category', 'Uncategorized')
-                  tags = template.get('tags', [])
-                  author = template.get('author', 'Unknown')
-                  version = template.get('version', '1.0.0')
-                  
-                  # Count fields
+
+                  if not isinstance(template, dict):
+                      print(f'Skipping non-object JSON: {norm_path}')
+                      continue
+
+                  comm = template.get('community')
+                  if not isinstance(comm, dict):
+                      comm = {}
+
+                  name = str(template.get('name') or os.path.basename(norm_path)).strip()
+                  desc = str(template.get('description') or comm.get('description') or '').strip()
+
+                  # Normalize community category to the 4 fixed MetaFold categories
+                  raw_cat = (
+                      comm.get('category')
+                      or comm.get('type')
+                      or template.get('category')
+                      or template.get('type')
+                      or 'Experiments'
+                  )
+                  category = VALID_CATEGORIES.get(str(raw_cat).strip().lower(), 'Experiments')
+                  tmpl_type = category.lower()
+
+                  # Resolve collection (Communities/<Collection>/ path wins if explicitly moved there)
+                  path_collection = extract_collection_from_path(norm_path)
+                  is_in_communities_dir = (
+                      len(parts) > 2 and parts[0].lower() == 'communities'
+                  )
+                  if is_in_communities_dir:
+                      collection = path_collection
+                  else:
+                      collection = str(
+                          comm.get('collection')
+                          or template.get('collection')
+                          or path_collection
+                          or 'General'
+                      ).strip() or 'General'
+
+                  raw_tags = comm.get('tags') if comm.get('tags') is not None else template.get('tags', [])
+                  tags = parse_tags(raw_tags)
+
+                  author = str(comm.get('author') or template.get('author') or '').strip() or 'Unknown'
+                  institution = str(comm.get('institution') or template.get('institution') or '').strip()
+                  orcid = str(comm.get('orcid') or template.get('orcid') or '').strip()
+                  license_id = str(comm.get('license') or template.get('license') or '').strip()
+                  version = str(comm.get('version') or template.get('version') or '1.0.0').strip()
+                  system = str(comm.get('system') or template.get('system') or '').strip()
+                  discipline = str(comm.get('discipline') or template.get('discipline') or '').strip()
+                  organism = str(comm.get('organism') or template.get('organism') or '').strip()
+                  tmpl_uuid = str(template.get('uuid') or '').strip().lower()
+
+                  # Count metadata fields
                   fields_count = 0
                   field_names = []
                   meta = template.get('metadata', {})
                   meta_fields = meta.get('fields', {}) if isinstance(meta, dict) else {}
-                  
                   if isinstance(meta_fields, dict):
                       fields_count = len(meta_fields)
                       field_names = list(meta_fields.keys())
-                      
-                  # Create index entry
+
                   entry = {
-                      'id': filepath.replace(os.sep, '/'),
-                      'path': filepath.replace(os.sep, '/'),
+                      'id': norm_path,
+                      'uuid': tmpl_uuid,
+                      'path': norm_path,
                       'name': name,
                       'description': desc,
                       'type': tmpl_type,
                       'category': category,
+                      'collection': collection,
                       'tags': tags,
                       'author': author,
+                      'institution': institution,
+                      'orcid': orcid,
+                      'license': license_id,
                       'version': version,
+                      'system': system,
+                      'discipline': discipline,
+                      'organism': organism,
                       'fieldsCount': fields_count,
-                      'fields': field_names
+                      'fields': field_names,
                   }
                   index_data.append(entry)
-                  print(f'Processed: {filepath}')
-                  
+                  print(f'Processed: {norm_path}')
+
               except Exception as e:
-                  print(f'Error processing {filepath}: {e}')
-                  
-          # Save index
+                  print(f'Error processing {norm_path}: {e}')
+
+          # Save index with trailing newline
           with open('templates-index.json', 'w', encoding='utf-8') as f:
               json.dump(index_data, f, indent=2, ensure_ascii=False)
-              
+              f.write('\n')
+
           print(f'Generated index with {len(index_data)} templates.')
-          "
+          EOF
 
       - name: Commit and Push Index
         run: |
