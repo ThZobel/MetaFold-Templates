@@ -1,7 +1,7 @@
 [
   {
-    "id": "General/REMBI Immunofluorescence Zeiss LSM980 Airyscan.json",
-    "path": "General/REMBI Immunofluorescence Zeiss LSM980 Airyscan.json",
+    "id": "General/zeiss_lsm980_airyscan_rembi_immunofluorescence.json",
+    "path": "General/zeiss_lsm980_airyscan_rembi_immunofluorescence.json",
     "name": "Zeiss LSM980 Airyscan REMBI Immunofluorescence",
     "description": "REMBI-aligned template for confocal / Airyscan imaging on the Zeiss LSM 980, including antibody pairs (primary/secondary), nuclear counterstain (compound) and chemical stains for the standard laser lines 405, 488, 561 and 639 nm. Fields carry optional ontology terms (OBI, UBERON, CL, GENO, FBbi, ChEBI).",
     "type": "experiment",
