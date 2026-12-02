@@ -1,0 +1,876 @@
+{
+  "schemaVersion": "0.1",
+  "schemaType": "metafold-template",
+  "name": "Zeiss LSM980 Airyscan REMBI Immunofluorescence",
+  "description": "REMBI-aligned template for confocal / Airyscan imaging on the Zeiss LSM 980, including antibody pairs (primary/secondary), nuclear counterstain (compound) and chemical stains for the standard laser lines 405, 488, 561 and 639 nm. Fields carry optional ontology terms (OBI, UBERON, CL, GENO, FBbi, ChEBI).",
+  "type": "experiment",
+  "category": "category3",
+  "structure": "[Project Name]/\n  [developmental_stage]/\n    raw/\n    processed/",
+  "createdBy": "Admin",
+  "createdByGroup": "System",
+  "createdAt": "2026-11-29T12:00:00.000Z",
+  "options": {
+    "writeFilesOnly": false,
+    "multipleFolders": false
+  },
+  "community": {
+    "category": "Experiments",
+    "type": "experiments",
+    "collection": "General",
+    "proposedCollection": null,
+    "tags": [
+      "Microscopy",
+      "Confocal",
+      "Zeiss LSM 980",
+      "Immunofluorescence",
+      "REMBI"
+    ],
+    "author": "Thomas Zobel",
+    "institution": "Münster Imaging Network",
+    "orcid": "",
+    "version": "1.0.0",
+    "license": "CC0-1.0",
+    "system": "Zeiss LSM 980 with Airyscan 2",
+    "discipline": "Cell Biology",
+    "organism": "Drosophila melanogaster",
+    "description": "REMBI-aligned template for confocal / Airyscan imaging on the Zeiss LSM 980, including antibody pairs (primary/secondary), nuclear counterstain (compound) and chemical stains for the standard laser lines 405, 488, 561 and 639 nm. Fields carry optional ontology terms (OBI, UBERON, CL, GENO, FBbi, ChEBI).",
+    "path": "General/zeiss_lsm980_airyscan_rembi_immunofluorescence.json"
+  },
+  "integrations": {
+    "elabftw": {
+      "defaultCategory": null,
+      "fetchNextId": false
+    },
+    "elabftwEnabled": false,
+    "omeroEnabled": true,
+    "rspaceEnabled": false,
+    "n8nEnabled": false
+  },
+  "projectDefaults": {
+    "basePath": "D:\\Projects",
+    "projectName": "LSM980_Experiment",
+    "targetPath": "D:\\Projects"
+  },
+  "metadata": {
+    "fields": {
+      "Notes": {
+        "type": "notes",
+        "label": "Notes",
+        "value": "",
+        "required": false,
+        "position": 1,
+        "defaultValue": ""
+      },
+      "Study Component_group": {
+        "type": "group",
+        "label": "Study Component",
+        "position": 2
+      },
+      "study_component_description": {
+        "type": "textarea",
+        "label": "Study Component Description / Imaging Purpose",
+        "value": "",
+        "required": false,
+        "position": 3,
+        "description": "REMBI Study Component: purpose and goals of this imaging experiment.",
+        "defaultValue": ""
+      },
+      "Biosample_group": {
+        "type": "group",
+        "label": "Biosample",
+        "position": 4
+      },
+      "organism_classification": {
+        "type": "dropdown",
+        "label": "Organism",
+        "value": "",
+        "required": true,
+        "position": 5,
+        "description": "REMBI Biosample: source organism (scientific name, NCBI Taxonomy).",
+        "options": [
+          "Homo sapiens",
+          "Mus musculus",
+          "Rattus norvegicus",
+          "Danio rerio",
+          "Drosophila melanogaster",
+          "Caenorhabditis elegans",
+          "Arabidopsis thaliana",
+          "Other"
+        ],
+        "defaultValue": "Drosophila melanogaster",
+        "term": {
+          "label": "organism",
+          "uri": "http://purl.obolibrary.org/obo/OBI_0100026",
+          "ontology": "OBI"
+        }
+      },
+      "biological_entity_description": {
+        "type": "text",
+        "label": "Biological Entity",
+        "value": "",
+        "required": false,
+        "position": 6,
+        "description": "REMBI Biosample: what is being imaged (e.g. egg chamber, HeLa cells, ovary).",
+        "defaultValue": "Egg chamber"
+      },
+      "developmental_stage": {
+        "type": "text",
+        "label": "Developmental Stage",
+        "value": "",
+        "required": false,
+        "position": 7,
+        "description": "REMBI Biosample: developmental stage of the biosample (e.g. Stage_9). Used in the folder structure.",
+        "defaultValue": "Stage_9",
+        "term": {
+          "label": "life cycle stage",
+          "uri": "http://purl.obolibrary.org/obo/UBERON_0000105",
+          "ontology": "UBERON"
+        }
+      },
+      "organism_part": {
+        "type": "text",
+        "label": "Organism Part",
+        "value": "",
+        "required": false,
+        "position": 8,
+        "description": "REMBI Biosample: tissue / organ the sample originates from (e.g. ovary).",
+        "defaultValue": "",
+        "term": {
+          "label": "anatomical entity",
+          "uri": "http://purl.obolibrary.org/obo/UBERON_0001062",
+          "ontology": "UBERON"
+        }
+      },
+      "cell_type": {
+        "type": "text",
+        "label": "Cell Type",
+        "value": "",
+        "required": false,
+        "position": 9,
+        "description": "REMBI Biosample: type of cells being imaged (e.g. follicle cells, nurse cells, oocyte).",
+        "defaultValue": "",
+        "term": {
+          "label": "cell",
+          "uri": "http://purl.obolibrary.org/obo/CL_0000000",
+          "ontology": "CL"
+        }
+      },
+      "genotype": {
+        "type": "text",
+        "label": "Strain / Genotype",
+        "value": "",
+        "required": false,
+        "position": 10,
+        "description": "REMBI Biosample: strain ID or full genotype (e.g. w1118; UAS-GFP / tj-Gal4).",
+        "defaultValue": "",
+        "term": {
+          "label": "genotype",
+          "uri": "http://purl.obolibrary.org/obo/GENO_0000536",
+          "ontology": "GENO"
+        }
+      },
+      "strain_url": {
+        "type": "url",
+        "label": "Strain URL",
+        "value": "",
+        "required": false,
+        "position": 11,
+        "description": "Link to the strain (e.g. FlyBase, BDSC, VDRC, ATCC, Cellosaurus).",
+        "defaultValue": ""
+      },
+      "intrinsic_variable_description": {
+        "type": "text",
+        "label": "Intrinsic Variable",
+        "value": "",
+        "required": false,
+        "position": 12,
+        "description": "REMBI Biosample: intrinsic (genetic) variables, e.g. knockdown, mutation, transgene.",
+        "defaultValue": ""
+      },
+      "extrinsic_variable_description": {
+        "type": "text",
+        "label": "Extrinsic Variable",
+        "value": "",
+        "required": false,
+        "position": 13,
+        "description": "REMBI Biosample: external treatments, e.g. drug, temperature, starvation.",
+        "defaultValue": ""
+      },
+      "experimental_variable_description": {
+        "type": "text",
+        "label": "Experimental Variable",
+        "value": "",
+        "required": false,
+        "position": 14,
+        "description": "REMBI Biosample: what is intentionally varied in this experiment.",
+        "defaultValue": ""
+      },
+      "experimental_status": {
+        "type": "dropdown",
+        "label": "Experimental Status",
+        "value": "",
+        "required": false,
+        "position": 15,
+        "description": "REMBI Biosample: control or test sample.",
+        "options": [
+          "Control",
+          "Test"
+        ],
+        "defaultValue": ""
+      },
+      "Specimen_group": {
+        "type": "group",
+        "label": "Specimen",
+        "position": 16
+      },
+      "specimen_type": {
+        "type": "dropdown",
+        "label": "Specimen Type",
+        "value": "",
+        "required": false,
+        "position": 17,
+        "description": "REMBI Specimen: type of sample preparation.",
+        "options": [
+          "Whole-mount tissue",
+          "Tissue section",
+          "Cell culture",
+          "Primary cells",
+          "Embryo",
+          "Dissected preparation",
+          "Other"
+        ],
+        "defaultValue": "Whole-mount tissue"
+      },
+      "fixation_status": {
+        "type": "dropdown",
+        "label": "Fixation Status",
+        "value": "",
+        "required": true,
+        "position": 18,
+        "description": "REMBI Specimen: fixed or live specimen.",
+        "options": [
+          "Fixed",
+          "Live"
+        ],
+        "defaultValue": "Fixed"
+      },
+      "fixation_method": {
+        "type": "dropdown",
+        "label": "Fixation Method",
+        "value": "",
+        "required": false,
+        "position": 19,
+        "description": "REMBI Specimen: fixative used (details such as duration go into the preparation protocol).",
+        "options": [
+          "4% PFA (paraformaldehyde)",
+          "Methanol (-20 °C)",
+          "PFA + Methanol",
+          "Glutaraldehyde",
+          "None (live imaging)",
+          "Other"
+        ],
+        "defaultValue": "4% PFA (paraformaldehyde)"
+      },
+      "mounting_medium": {
+        "type": "dropdown",
+        "label": "Mounting Medium",
+        "value": "",
+        "required": false,
+        "position": 20,
+        "description": "REMBI Specimen: mounting / embedding medium. Important for refractive index and Airyscan quality.",
+        "options": [
+          "VECTASHIELD",
+          "VECTASHIELD with DAPI",
+          "ProLong Gold",
+          "ProLong Glass",
+          "80% Glycerol",
+          "PBS / Medium (live)",
+          "Other"
+        ],
+        "defaultValue": ""
+      },
+      "specimen_imaging_preparation_protocol": {
+        "type": "textarea",
+        "label": "Specimen Preparation Protocol",
+        "value": "",
+        "required": false,
+        "position": 21,
+        "description": "REMBI Specimen: preparation steps (fixation, permeabilisation, blocking, incubation times, washes).",
+        "defaultValue": ""
+      },
+      "Signal and Channel Content_group": {
+        "type": "group",
+        "label": "Signal and Channel Content",
+        "position": 22
+      },
+      "signal_contrast_mechanism_description": {
+        "type": "multicheckbox",
+        "label": "Signal / Contrast Mechanism",
+        "value": [],
+        "required": false,
+        "position": 23,
+        "description": "REMBI Specimen: how contrast is generated in the image.",
+        "options": [
+          "Fluorescence - indirect immunolabeling",
+          "Fluorescence - genetically encoded fluorescent protein",
+          "Fluorescence - chemical stain (compound)",
+          "Transmitted light / Brightfield",
+          "Autofluorescence"
+        ],
+        "defaultValue": [
+          "Fluorescence - indirect immunolabeling",
+          "Fluorescence - chemical stain (compound)"
+        ]
+      },
+      "nuclear_counterstain_compound": {
+        "type": "dropdown",
+        "label": "Nuclear Counterstain (Compound)",
+        "value": "",
+        "required": false,
+        "position": 24,
+        "description": "REMBI Channel content: chemical compound (not an antibody) used to label DNA / nuclei. DAPI (ChEBI:51231) binds the minor groove of AT-rich dsDNA (Ex/Em approx. 358/461 nm when bound to DNA) and is excited with the 405 nm laser. REMBI: Signal = 'Fluorescence - chemical stain', Channel content = 'DAPI', Channel biological entity = 'DNA / nuclei'.",
+        "options": [
+          "DAPI (4',6-diamidino-2-phenylindole) - 405 nm",
+          "Hoechst 33342 - 405 nm",
+          "Hoechst 33258 - 405 nm",
+          "DRAQ5 - 639 nm (far-red)",
+          "SiR-DNA (SiR-Hoechst) - 639 nm (live)",
+          "None"
+        ],
+        "defaultValue": "DAPI (4',6-diamidino-2-phenylindole) - 405 nm",
+        "term": {
+          "label": "chemical entity",
+          "uri": "http://purl.obolibrary.org/obo/CHEBI_24431",
+          "ontology": "ChEBI"
+        }
+      },
+      "nuclear_counterstain_concentration": {
+        "type": "text",
+        "label": "Counterstain Concentration / Dilution",
+        "value": "",
+        "required": false,
+        "position": 25,
+        "description": "e.g. 1 µg/ml or 1:1000. Leave empty if the counterstain is included in the mounting medium.",
+        "defaultValue": ""
+      },
+      "chemical_stain_compound": {
+        "type": "dropdown",
+        "label": "Additional Chemical Stain (Compound)",
+        "value": "",
+        "required": false,
+        "position": 26,
+        "description": "REMBI Channel content: directly conjugated, non-antibody probes, e.g. phalloidin for F-actin or WGA for membranes.",
+        "options": [
+          "None",
+          "Phalloidin - Alexa Fluor 488 (F-actin)",
+          "Phalloidin - Alexa Fluor 568 (F-actin)",
+          "Phalloidin - Alexa Fluor 647 (F-actin)",
+          "Phalloidin - Atto 565 (F-actin)",
+          "Phalloidin - Atto 647N (F-actin)",
+          "WGA - Alexa Fluor 647 (membranes / glycoproteins)",
+          "Other"
+        ],
+        "defaultValue": "None",
+        "term": {
+          "label": "chemical entity",
+          "uri": "http://purl.obolibrary.org/obo/CHEBI_24431",
+          "ontology": "ChEBI"
+        }
+      },
+      "fluorescent_proteins": {
+        "type": "multicheckbox",
+        "label": "Fluorescent Proteins (genetically encoded)",
+        "value": [],
+        "required": false,
+        "position": 27,
+        "description": "REMBI Channel content: endogenously expressed fluorescent proteins.",
+        "options": [
+          "GFP / EGFP",
+          "mNeonGreen",
+          "YFP / Venus",
+          "mCherry",
+          "mScarlet",
+          "tdTomato",
+          "RFP",
+          "None"
+        ],
+        "defaultValue": []
+      },
+      "Antibody Pair 1_group": {
+        "type": "group",
+        "label": "Antibody Pair 1",
+        "position": 28
+      },
+      "antibody_pair1_channel_biological_entity": {
+        "type": "text",
+        "label": "Pair 1 - Channel Biological Entity (Target)",
+        "value": "",
+        "required": false,
+        "position": 29,
+        "description": "REMBI Channel: biological entity visualised in this channel (e.g. alpha-Tubulin, Armadillo).",
+        "defaultValue": ""
+      },
+      "antibody_pair1_primary": {
+        "type": "dropdown",
+        "label": "Pair 1 - Primary Antibody",
+        "value": "",
+        "required": false,
+        "position": 30,
+        "description": "Naming: 'Host anti-Target (clone, source)'. If not listed, choose 'Other' and add details in Notes.",
+        "options": [
+          "None",
+          "Mouse anti-alpha-Tubulin (DM1A)",
+          "Mouse anti-GFP",
+          "Rabbit anti-GFP",
+          "Chicken anti-GFP",
+          "Rabbit anti-RFP / mCherry",
+          "Rat anti-HA (3F10)",
+          "Mouse anti-FLAG (M2)",
+          "Rabbit anti-Phospho-Histone H3 (Ser10)",
+          "Mouse anti-Armadillo (N2 7A1, DSHB)",
+          "Mouse anti-Orb (4H8, DSHB)",
+          "Mouse anti-Hts (1B1, DSHB)",
+          "Mouse anti-Lamin C (LC28.26, DSHB)",
+          "Rat anti-DE-Cadherin (DCAD2, DSHB)",
+          "Rat anti-Vasa (DSHB)",
+          "Other (see Notes)"
+        ],
+        "defaultValue": ""
+      },
+      "antibody_pair1_primary_dilution": {
+        "type": "text",
+        "label": "Pair 1 - Primary Dilution",
+        "value": "",
+        "required": false,
+        "position": 31,
+        "description": "e.g. 1:500",
+        "defaultValue": ""
+      },
+      "antibody_pair1_primary_rrid": {
+        "type": "text",
+        "label": "Pair 1 - Primary RRID / Catalog No.",
+        "value": "",
+        "required": false,
+        "position": 32,
+        "description": "Research Resource Identifier (e.g. RRID:AB_xxxxxxx) or vendor catalog number.",
+        "defaultValue": ""
+      },
+      "antibody_pair1_secondary": {
+        "type": "dropdown",
+        "label": "Pair 1 - Secondary Antibody",
+        "value": "",
+        "required": false,
+        "position": 33,
+        "description": "Naming: 'Dye - Host anti-Species IgG'. The species must match the host of the primary antibody. 488 nm: Alexa Fluor 488 / Atto 488 | 561 nm: Alexa Fluor 555 / 568, Atto 565 | 639 nm: Alexa Fluor 647, Atto 647N.",
+        "options": [
+          "None (directly conjugated primary)",
+          "Alexa Fluor 488 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 488 - Goat anti-Rabbit IgG (H+L)",
+          "Alexa Fluor 488 - Goat anti-Rat IgG (H+L)",
+          "Alexa Fluor 488 - Goat anti-Chicken IgY (H+L)",
+          "Alexa Fluor 488 - Donkey anti-Goat IgG (H+L)",
+          "Atto 488 - Goat anti-Mouse IgG",
+          "Atto 488 - Goat anti-Rabbit IgG",
+          "Alexa Fluor 555 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 568 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 568 - Goat anti-Rabbit IgG (H+L)",
+          "Alexa Fluor 568 - Goat anti-Rat IgG (H+L)",
+          "Atto 565 - Goat anti-Rabbit IgG",
+          "Alexa Fluor 647 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 647 - Goat anti-Rabbit IgG (H+L)",
+          "Alexa Fluor 647 - Goat anti-Rat IgG (H+L)",
+          "Atto 647N - Goat anti-Mouse IgG",
+          "Atto 647N - Goat anti-Rabbit IgG",
+          "Other (see Notes)"
+        ],
+        "defaultValue": ""
+      },
+      "antibody_pair1_secondary_dilution": {
+        "type": "text",
+        "label": "Pair 1 - Secondary Dilution",
+        "value": "",
+        "required": false,
+        "position": 34,
+        "description": "e.g. 1:500",
+        "defaultValue": ""
+      },
+      "Antibody Pair 2_group": {
+        "type": "group",
+        "label": "Antibody Pair 2",
+        "position": 35
+      },
+      "antibody_pair2_channel_biological_entity": {
+        "type": "text",
+        "label": "Pair 2 - Channel Biological Entity (Target)",
+        "value": "",
+        "required": false,
+        "position": 36,
+        "description": "REMBI Channel: biological entity visualised in this channel.",
+        "defaultValue": ""
+      },
+      "antibody_pair2_primary": {
+        "type": "dropdown",
+        "label": "Pair 2 - Primary Antibody",
+        "value": "",
+        "required": false,
+        "position": 37,
+        "description": "Naming: 'Host anti-Target (clone, source)'. Use a different host species than in Pair 1.",
+        "options": [
+          "None",
+          "Mouse anti-alpha-Tubulin (DM1A)",
+          "Mouse anti-GFP",
+          "Rabbit anti-GFP",
+          "Chicken anti-GFP",
+          "Rabbit anti-RFP / mCherry",
+          "Rat anti-HA (3F10)",
+          "Mouse anti-FLAG (M2)",
+          "Rabbit anti-Phospho-Histone H3 (Ser10)",
+          "Mouse anti-Armadillo (N2 7A1, DSHB)",
+          "Mouse anti-Orb (4H8, DSHB)",
+          "Mouse anti-Hts (1B1, DSHB)",
+          "Mouse anti-Lamin C (LC28.26, DSHB)",
+          "Rat anti-DE-Cadherin (DCAD2, DSHB)",
+          "Rat anti-Vasa (DSHB)",
+          "Other (see Notes)"
+        ],
+        "defaultValue": ""
+      },
+      "antibody_pair2_primary_dilution": {
+        "type": "text",
+        "label": "Pair 2 - Primary Dilution",
+        "value": "",
+        "required": false,
+        "position": 38,
+        "description": "e.g. 1:500",
+        "defaultValue": ""
+      },
+      "antibody_pair2_primary_rrid": {
+        "type": "text",
+        "label": "Pair 2 - Primary RRID / Catalog No.",
+        "value": "",
+        "required": false,
+        "position": 39,
+        "description": "Research Resource Identifier or vendor catalog number.",
+        "defaultValue": ""
+      },
+      "antibody_pair2_secondary": {
+        "type": "dropdown",
+        "label": "Pair 2 - Secondary Antibody",
+        "value": "",
+        "required": false,
+        "position": 40,
+        "description": "Naming: 'Dye - Host anti-Species IgG'. 488 nm: Alexa Fluor 488 / Atto 488 | 561 nm: Alexa Fluor 555 / 568, Atto 565 | 639 nm: Alexa Fluor 647, Atto 647N.",
+        "options": [
+          "None (directly conjugated primary)",
+          "Alexa Fluor 488 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 488 - Goat anti-Rabbit IgG (H+L)",
+          "Alexa Fluor 488 - Goat anti-Rat IgG (H+L)",
+          "Alexa Fluor 488 - Goat anti-Chicken IgY (H+L)",
+          "Alexa Fluor 488 - Donkey anti-Goat IgG (H+L)",
+          "Atto 488 - Goat anti-Mouse IgG",
+          "Atto 488 - Goat anti-Rabbit IgG",
+          "Alexa Fluor 555 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 568 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 568 - Goat anti-Rabbit IgG (H+L)",
+          "Alexa Fluor 568 - Goat anti-Rat IgG (H+L)",
+          "Atto 565 - Goat anti-Rabbit IgG",
+          "Alexa Fluor 647 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 647 - Goat anti-Rabbit IgG (H+L)",
+          "Alexa Fluor 647 - Goat anti-Rat IgG (H+L)",
+          "Atto 647N - Goat anti-Mouse IgG",
+          "Atto 647N - Goat anti-Rabbit IgG",
+          "Other (see Notes)"
+        ],
+        "defaultValue": ""
+      },
+      "antibody_pair2_secondary_dilution": {
+        "type": "text",
+        "label": "Pair 2 - Secondary Dilution",
+        "value": "",
+        "required": false,
+        "position": 41,
+        "description": "e.g. 1:500",
+        "defaultValue": ""
+      },
+      "Antibody Pair 3_group": {
+        "type": "group",
+        "label": "Antibody Pair 3",
+        "position": 42
+      },
+      "antibody_pair3_channel_biological_entity": {
+        "type": "text",
+        "label": "Pair 3 - Channel Biological Entity (Target)",
+        "value": "",
+        "required": false,
+        "position": 43,
+        "description": "REMBI Channel: biological entity visualised in this channel.",
+        "defaultValue": ""
+      },
+      "antibody_pair3_primary": {
+        "type": "dropdown",
+        "label": "Pair 3 - Primary Antibody",
+        "value": "",
+        "required": false,
+        "position": 44,
+        "description": "Naming: 'Host anti-Target (clone, source)'. Use a different host species than in Pairs 1 and 2.",
+        "options": [
+          "None",
+          "Mouse anti-alpha-Tubulin (DM1A)",
+          "Mouse anti-GFP",
+          "Rabbit anti-GFP",
+          "Chicken anti-GFP",
+          "Rabbit anti-RFP / mCherry",
+          "Rat anti-HA (3F10)",
+          "Mouse anti-FLAG (M2)",
+          "Rabbit anti-Phospho-Histone H3 (Ser10)",
+          "Mouse anti-Armadillo (N2 7A1, DSHB)",
+          "Mouse anti-Orb (4H8, DSHB)",
+          "Mouse anti-Hts (1B1, DSHB)",
+          "Mouse anti-Lamin C (LC28.26, DSHB)",
+          "Rat anti-DE-Cadherin (DCAD2, DSHB)",
+          "Rat anti-Vasa (DSHB)",
+          "Other (see Notes)"
+        ],
+        "defaultValue": ""
+      },
+      "antibody_pair3_primary_dilution": {
+        "type": "text",
+        "label": "Pair 3 - Primary Dilution",
+        "value": "",
+        "required": false,
+        "position": 45,
+        "description": "e.g. 1:500",
+        "defaultValue": ""
+      },
+      "antibody_pair3_primary_rrid": {
+        "type": "text",
+        "label": "Pair 3 - Primary RRID / Catalog No.",
+        "value": "",
+        "required": false,
+        "position": 46,
+        "description": "Research Resource Identifier or vendor catalog number.",
+        "defaultValue": ""
+      },
+      "antibody_pair3_secondary": {
+        "type": "dropdown",
+        "label": "Pair 3 - Secondary Antibody",
+        "value": "",
+        "required": false,
+        "position": 47,
+        "description": "Naming: 'Dye - Host anti-Species IgG'. 488 nm: Alexa Fluor 488 / Atto 488 | 561 nm: Alexa Fluor 555 / 568, Atto 565 | 639 nm: Alexa Fluor 647, Atto 647N.",
+        "options": [
+          "None (directly conjugated primary)",
+          "Alexa Fluor 488 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 488 - Goat anti-Rabbit IgG (H+L)",
+          "Alexa Fluor 488 - Goat anti-Rat IgG (H+L)",
+          "Alexa Fluor 488 - Goat anti-Chicken IgY (H+L)",
+          "Alexa Fluor 488 - Donkey anti-Goat IgG (H+L)",
+          "Atto 488 - Goat anti-Mouse IgG",
+          "Atto 488 - Goat anti-Rabbit IgG",
+          "Alexa Fluor 555 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 568 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 568 - Goat anti-Rabbit IgG (H+L)",
+          "Alexa Fluor 568 - Goat anti-Rat IgG (H+L)",
+          "Atto 565 - Goat anti-Rabbit IgG",
+          "Alexa Fluor 647 - Goat anti-Mouse IgG (H+L)",
+          "Alexa Fluor 647 - Goat anti-Rabbit IgG (H+L)",
+          "Alexa Fluor 647 - Goat anti-Rat IgG (H+L)",
+          "Atto 647N - Goat anti-Mouse IgG",
+          "Atto 647N - Goat anti-Rabbit IgG",
+          "Other (see Notes)"
+        ],
+        "defaultValue": ""
+      },
+      "antibody_pair3_secondary_dilution": {
+        "type": "text",
+        "label": "Pair 3 - Secondary Dilution",
+        "value": "",
+        "required": false,
+        "position": 48,
+        "description": "e.g. 1:500",
+        "defaultValue": ""
+      },
+      "Image Acquisition_group": {
+        "type": "group",
+        "label": "Image Acquisition",
+        "position": 49
+      },
+      "imaging_instrument_description": {
+        "type": "text",
+        "label": "Imaging Instrument",
+        "value": "",
+        "required": false,
+        "position": 50,
+        "description": "REMBI Image Acquisition: microscope / system used.",
+        "defaultValue": "Zeiss LSM 980 with Airyscan 2"
+      },
+      "imaging_method_name": {
+        "type": "dropdown",
+        "label": "Imaging Method / Mode",
+        "value": "",
+        "required": true,
+        "position": 51,
+        "description": "REMBI Image Acquisition: imaging method / acquisition mode.",
+        "options": [
+          "Confocal LSM (standard)",
+          "Airyscan SR",
+          "Airyscan Fast",
+          "LSM Plus (DCV)",
+          "MPLX (Multiplex)",
+          "jDCV",
+          "Linear Unmixing (34Ch)"
+        ],
+        "defaultValue": "Airyscan SR",
+        "term": {
+          "label": "imaging method",
+          "uri": "http://purl.obolibrary.org/obo/FBbi_00000222",
+          "ontology": "FBbi"
+        }
+      },
+      "objective_lens": {
+        "type": "dropdown",
+        "label": "Objective",
+        "value": "",
+        "required": false,
+        "position": 52,
+        "description": "REMBI Image Acquisition: objective used for acquisition.",
+        "options": [
+          "Plan-Apochromat 10x/0.45",
+          "Plan-Apochromat 20x/0.8",
+          "C-Apochromat 40x/1.2 W Corr",
+          "Plan-Apochromat 40x/1.3 Oil",
+          "Plan-Apochromat 63x/1.4 Oil",
+          "Other"
+        ],
+        "defaultValue": "Plan-Apochromat 63x/1.4 Oil"
+      },
+      "excitation_laser_lines": {
+        "type": "multicheckbox",
+        "label": "Laser Lines (nm)",
+        "value": [],
+        "required": false,
+        "position": 53,
+        "description": "REMBI Image Acquisition: excitation laser lines used. 405: DAPI / Hoechst | 488: Alexa Fluor 488 / Atto 488 / GFP | 561: Alexa Fluor 555 / 568, Atto 565 / mCherry | 639: Alexa Fluor 647 / Atto 647N.",
+        "options": [
+          "405 nm",
+          "488 nm",
+          "561 nm",
+          "639 nm"
+        ],
+        "defaultValue": [
+          "405 nm",
+          "488 nm",
+          "561 nm",
+          "639 nm"
+        ]
+      },
+      "image_acquisition_parameters": {
+        "type": "textarea",
+        "label": "Image Acquisition Parameters",
+        "value": "",
+        "required": false,
+        "position": 54,
+        "description": "REMBI Image Acquisition: pixel size, z-step, zoom, averaging, laser power, detector gain, etc.",
+        "defaultValue": ""
+      },
+      "Knowledge Graph_group": {
+        "type": "group",
+        "label": "Knowledge Graph",
+        "position": 55
+      },
+      "specimen_id": {
+        "type": "id_anchor",
+        "label": "Specimen ID",
+        "value": "",
+        "required": false,
+        "position": 56,
+        "description": "Creates an anchor point for the Knowledge Graph (e.g. 'EC-St9-2026-11-29-01').",
+        "defaultValue": ""
+      },
+      "derived_from": {
+        "type": "derived_from",
+        "label": "Derived From (IDs)",
+        "value": [],
+        "required": false,
+        "position": 57,
+        "description": "Lineage parents: link this experiment to previous projects or ID anchors (e.g. parent sample, fly cross, protocol).",
+        "defaultValue": []
+      },
+      "related_to": {
+        "type": "related_to",
+        "label": "Related To",
+        "value": [],
+        "required": false,
+        "position": 58,
+        "description": "Horizontal cross-references, e.g. control experiments, sister runs or secondary-only controls.",
+        "defaultValue": []
+      }
+    },
+    "fieldOrder": [
+      "Notes",
+      "Study Component_group",
+      "study_component_description",
+      "Biosample_group",
+      "organism_classification",
+      "biological_entity_description",
+      "developmental_stage",
+      "organism_part",
+      "cell_type",
+      "genotype",
+      "strain_url",
+      "intrinsic_variable_description",
+      "extrinsic_variable_description",
+      "experimental_variable_description",
+      "experimental_status",
+      "Specimen_group",
+      "specimen_type",
+      "fixation_status",
+      "fixation_method",
+      "mounting_medium",
+      "specimen_imaging_preparation_protocol",
+      "Signal and Channel Content_group",
+      "signal_contrast_mechanism_description",
+      "nuclear_counterstain_compound",
+      "nuclear_counterstain_concentration",
+      "chemical_stain_compound",
+      "fluorescent_proteins",
+      "Antibody Pair 1_group",
+      "antibody_pair1_channel_biological_entity",
+      "antibody_pair1_primary",
+      "antibody_pair1_primary_dilution",
+      "antibody_pair1_primary_rrid",
+      "antibody_pair1_secondary",
+      "antibody_pair1_secondary_dilution",
+      "Antibody Pair 2_group",
+      "antibody_pair2_channel_biological_entity",
+      "antibody_pair2_primary",
+      "antibody_pair2_primary_dilution",
+      "antibody_pair2_primary_rrid",
+      "antibody_pair2_secondary",
+      "antibody_pair2_secondary_dilution",
+      "Antibody Pair 3_group",
+      "antibody_pair3_channel_biological_entity",
+      "antibody_pair3_primary",
+      "antibody_pair3_primary_dilution",
+      "antibody_pair3_primary_rrid",
+      "antibody_pair3_secondary",
+      "antibody_pair3_secondary_dilution",
+      "Image Acquisition_group",
+      "imaging_instrument_description",
+      "imaging_method_name",
+      "objective_lens",
+      "excitation_laser_lines",
+      "image_acquisition_parameters",
+      "Knowledge Graph_group",
+      "specimen_id",
+      "derived_from",
+      "related_to"
+    ],
+    "totalFields": 58
+  },
+  "updatedAt": "2026-12-02T14:18:26.923Z",
+  "uuid": "898a5acb-61e4-4d2f-8312-c05813b59bd2",
+  "originalCreator": "Admin",
+  "originalGroup": "System",
+  "path": "General/zeiss_lsm980_airyscan_rembi_immunofluorescence.json"
+}
